@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}System Architecture{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>System Architecture</h2>
+    <p class="description">Overview of the Microplastic Detection System architecture and components</p>
+    
+    <div class="architecture-section">
+        <h3>CNN Architecture Diagram</h3>
+        <div class="image-container">
+            <img src="{{ url_for('static', filename='images/image3.png') }}" class="architecture-image">
+        </div>
+        <p class="image-note">Architecture of Model</p>
+    </div>
+    
+    <div class="architecture-section">
+        <h3>Key Components</h3>
+        <div class="components-grid">
+            <div class="component-card">
+                <h4>CNN - extractor</h4>
+                <p>The Convolutional Neural Network (CNN) acts as the core feature extractor for the microplastic holographic dataset.It extracts robust 256-dimensional deep features that capture shape, texture, and subtle variations.</p>
+            </div>
+            <div class="component-card">
+                <h4>SVM - Predictor</h4>
+                <p>The Support Vector Machine (SVM) with an RBF kernel is trained on the deep features extracted by the CNN. SVM excels at handling noisy and overlapping datasets, boosting the robustness and generalization capability of the system.</p>
+            </div>
+            <div class="component-card">
+                <h4>Flask Based Web Application</h4>
+                <p>The UI provides a simple and intuitive workflow for microplastic detection for holographic images. The UI is designed to be lightweight, responsive, and suitable for academic demonstrations, research labs, and dataset testing.</p>
+            </div>
+            <div class="component-card">
+                <h4>Accuracy & Evaluation Metrics</h4>
+                <p>The hybrid CNN-SVM model demonstrates good and stable performance across validation and test sets. The validation accuracy is 75.81%, while the test accuracy is 74.34%, with balanced precision, recall, and F1-scores for both classes.</p>
+            </div>
+        </div>
+    </div>
+    
+
+<a href="{{ url_for('routes.index') }}" class="btn btn-secondary">Back to Home</a>
+
+</div>
+{% endblock %}
